@@ -1,31 +1,31 @@
 ﻿from fastapi import APIRouter, Depends, HTTPException
-
 from supabase import create_client, Client
 import streamlit as st
 
-from backend.queries.vocabulary.get_vocabulary_list_query import (
-    GetVocabularyListQuery
-)
-from backend.queries.vocabulary.get_vocabulary_list_query_handler import (
-    GetVocabularyListHandler
-)
-from backend.repositories.vocabulary_repository import (
-    VocabularyRepository
-)
-from backend.schemas.common import ApiResponse
-
-from backend.schemas.vocabulary.responses.get_vocabulary_list_response import (
-    GetVocabularyListResponse
-)
-
-from backend.queries.vocabulary.get_vocabulary_detail_query import (
-    GetVocabularyDetailQuery
-)
-from backend.queries.vocabulary.get_vocabulary_detail_query_handler import (
+from backend.queries.vocabulary import (
+    GetVocabularyListQuery,
+    GetVocabularyListHandler,
+    GetVocabularyDetailQuery,
     GetVocabularyDetailHandler
 )
-from backend.schemas.vocabulary.responses.get_vocabulary_detail_response import (
-    GetVocabularyDetailResponse
+
+from backend.commands.vocabulary import (
+    CreateVocabularyCommand,
+    CreateVocabularyHandler
+)
+
+from backend.repositories import VocabularyRepository
+
+from backend.schemas.common import ApiResponse
+
+from backend.schemas.vocabulary.requests import (
+    CreateVocabularyRequest
+)
+
+from backend.schemas.vocabulary.responses import (
+    GetVocabularyListResponse,
+    GetVocabularyDetailResponse,
+    CreateVocabularyResponse
 )
 
 
@@ -57,6 +57,14 @@ def get_vocabulary_detail_handler(
     repository = VocabularyRepository(supabase)
 
     return GetVocabularyDetailHandler(repository)
+
+def get_create_vocabulary_handler(
+    supabase: Client = Depends(get_supabase_client)
+) -> CreateVocabularyHandler:
+
+    repository = VocabularyRepository(supabase)
+
+    return CreateVocabularyHandler(repository)
 
 
 @router.get("/", response_model=ApiResponse[GetVocabularyListResponse])
@@ -105,4 +113,25 @@ def get_vocabulary_detail(
         success=True,
         message="Vocabulary retrieved successfully.",
         data=GetVocabularyDetailResponse(**result)
+    )
+
+@router.post(
+    "/",
+    response_model=ApiResponse[CreateVocabularyResponse],
+    status_code=201
+)
+def create_vocabulary(
+    request: CreateVocabularyRequest,
+    handler: CreateVocabularyHandler = Depends(
+        get_create_vocabulary_handler
+    )
+):
+    command = CreateVocabularyCommand(**request.model_dump())
+
+    result = handler.handle(command)
+
+    return ApiResponse(
+        success=True,
+        message="Vocabulary created successfully.",
+        data=CreateVocabularyResponse(**result)
     )

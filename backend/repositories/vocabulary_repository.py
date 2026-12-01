@@ -37,3 +37,17 @@ class VocabularyRepository:
             return None
 
         return response.data[0]
+
+
+    def create_vocabulary(
+        self,
+        vocabulary_data: dict
+    ) -> dict:
+        response = (
+            self.supabase
+            .table("vocabulary")
+            .insert(vocabulary_data)
+            .execute()
+        )
+
+        return response.data[0]
