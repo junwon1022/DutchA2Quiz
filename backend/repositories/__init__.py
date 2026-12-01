@@ -1,1 +1,2 @@
 from .vocabulary_repository import VocabularyRepository
+from .deck_repository import DeckRepository

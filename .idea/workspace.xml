@@ -4,13 +4,33 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="207a719a-16e7-4121-b9cc-13c6df9e960e" name="Changes" comment="Add update vocabulary endpoint">
-      <change afterPath="$PROJECT_DIR$/backend/commands/vocabulary/delete_vocabulary_command.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/commands/vocabulary/delete_vocabulary_handler.py" afterDir="false" />
+    <list default="true" id="207a719a-16e7-4121-b9cc-13c6df9e960e" name="Changes" comment="Add delete vocabulary endpoint">
+      <change afterPath="$PROJECT_DIR$/backend/commands/deck/create_deck_command.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/commands/deck/create_deck_handler.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/commands/deck/delete_deck_command.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/commands/deck/delete_deck_handler.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/commands/deck/update_deck_command.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/commands/deck/update_deck_handler.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/queries/deck/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/queries/deck/get_deck_detail_handler.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/queries/deck/get_deck_detail_query.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/queries/deck/get_deck_list_handler.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/queries/deck/get_deck_list_query.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/repositories/deck_repository.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/requests/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/requests/create_deck_request.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/requests/update_deck_request.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/responses/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/responses/deck_response.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/decks/responses/get_deck_list_response.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/schemas/vocabulary/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/commands/vocabulary/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/commands/vocabulary/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/controllers/vocabulary_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/controllers/vocabulary_controller.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/repositories/vocabulary_repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/repositories/vocabulary_repository.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/commands/deck/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/commands/deck/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/controllers/deck_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/controllers/deck_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/repositories/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/repositories/__init__.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,61 +66,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2600713579195557" />
-      <entry key="MS500" value="2.6145974347047463" />
-      <entry key="S2" value="5.147571432118723" />
-      <entry key="S5" value="6.594061691647768" />
-      <entry key="S10" value="7.242190060488971" />
-      <entry key="S30" value="7.733997651966397" />
-      <entry key="S60" value="7.865277714950229" />
-      <entry key="M2" value="7.95384540727711" />
-      <entry key="M5" value="9.721257679380285" />
-      <entry key="M10" value="17.36374615394359" />
-      <entry key="M15" value="26.185097813897904" />
-      <entry key="M30" value="47.48051110067696" />
-      <entry key="H1" value="69.99948487537684" />
-      <entry key="H2" value="95.6180086396616" />
-      <entry key="H4" value="139.24200956131713" />
-      <entry key="D1" value="256.1955580281275" />
-      <entry key="W1" value="293.9226646982716" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000042017829085" />
+      <entry key="S5" value="1.034251179857662" />
+      <entry key="S10" value="1.3204381240653402" />
+      <entry key="S30" value="2.455704060014808" />
+      <entry key="S60" value="3.4019283460116183" />
+      <entry key="M2" value="5.023024739542807" />
+      <entry key="M5" value="9.031624365929835" />
+      <entry key="M10" value="16.550924389188133" />
+      <entry key="M15" value="25.02420780781933" />
+      <entry key="M30" value="46.651762032077926" />
+      <entry key="H1" value="70.81973911122364" />
+      <entry key="H2" value="98.0301402669336" />
+      <entry key="H4" value="142.61512693494925" />
+      <entry key="D1" value="261.38676433393726" />
+      <entry key="W1" value="299.790006754103" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.7297259436273766E-212" />
-      <entry key="MS500" value="4.866579355516991E-43" />
-      <entry key="S2" value="2.6412283632588828E-11" />
-      <entry key="S5" value="5.8711392496629376E-5" />
-      <entry key="S10" value="0.007662335968660557" />
-      <entry key="S30" value="0.19714558855528033" />
-      <entry key="S60" value="0.4440110309876951" />
-      <entry key="M2" value="0.6670242166841346" />
-      <entry key="M5" value="0.9331847028130102" />
-      <entry key="M10" value="1.3583734957072462" />
-      <entry key="M15" value="1.7362215949251179" />
-      <entry key="M30" value="2.462596146060804" />
-      <entry key="H1" value="3.080233341892554" />
-      <entry key="H2" value="3.4930625322913342" />
-      <entry key="H4" value="3.7333276731434872" />
-      <entry key="D1" value="3.9535826200554616" />
-      <entry key="W1" value="3.9933187312300236" />
+      <entry key="MS100" value="8.535812819420605E-90" />
+      <entry key="MS500" value="1.5354970152653839E-18" />
+      <entry key="S2" value="3.520158706848212E-5" />
+      <entry key="S5" value="0.016543404839885072" />
+      <entry key="S10" value="0.1286211679308197" />
+      <entry key="S30" value="0.5048051324782863" />
+      <entry key="S60" value="0.7152548630176919" />
+      <entry key="M2" value="0.9120685671012841" />
+      <entry key="M5" value="1.3108636165580483" />
+      <entry key="M10" value="1.829717921047085" />
+      <entry key="M15" value="2.260905842331933" />
+      <entry key="M30" value="3.1059479008427555" />
+      <entry key="H1" value="3.8504354371310177" />
+      <entry key="H2" value="4.360741193940907" />
+      <entry key="H4" value="4.662059707868238" />
+      <entry key="D1" value="4.940920504743051" />
+      <entry key="W1" value="4.991489595211658" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.149326002885199" />
-      <entry key="MS500" value="2.2956924303065556" />
-      <entry key="S2" value="4.976356566905557" />
-      <entry key="S5" value="6.511575003954157" />
-      <entry key="S10" value="7.205650749390329" />
-      <entry key="S30" value="7.914812053154699" />
-      <entry key="S60" value="8.300435272741598" />
-      <entry key="M2" value="8.616060577259661" />
-      <entry key="M5" value="10.650565654221944" />
-      <entry key="M10" value="18.717084591962113" />
-      <entry key="M15" value="27.916082593586005" />
-      <entry key="M30" value="49.93866814621896" />
-      <entry key="H1" value="73.07670751738443" />
-      <entry key="H2" value="99.10928568718059" />
-      <entry key="H4" value="142.97434472126344" />
-      <entry key="D1" value="260.1489519410777" />
-      <entry key="W1" value="297.91595562240826" />
+      <entry key="MS100" value="0.8705505632961241" />
+      <entry key="MS500" value="0.9726549474122855" />
+      <entry key="S2" value="0.9931475855450339" />
+      <entry key="S5" value="1.0425753227825965" />
+      <entry key="S10" value="1.4243157869166367" />
+      <entry key="S30" value="2.925704190735393" />
+      <entry key="S60" value="4.086861959152013" />
+      <entry key="M2" value="5.911185373157541" />
+      <entry key="M5" value="10.327718363250877" />
+      <entry key="M10" value="18.369930020004382" />
+      <entry key="M15" value="27.276005578883296" />
+      <entry key="M30" value="49.751153024954505" />
+      <entry key="H1" value="74.66598084434854" />
+      <entry key="H2" value="102.38845295626676" />
+      <entry key="H4" value="147.2758560297607" />
+      <entry key="D1" value="266.3274369907186" />
+      <entry key="W1" value="304.78146001419833" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -403,14 +423,21 @@
       <option name="project" value="LOCAL" />
       <updated>1796160926991</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="Add delete vocabulary endpoint">
+      <option name="closed" value="true" />
+      <created>1796161135557</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1796161135557</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="vocabulary migration" />
     <MESSAGE value="Add project gitignore file" />
     <MESSAGE value="Add configs" />
     <MESSAGE value="decks sql file addition" />
@@ -435,6 +462,7 @@
     <MESSAGE value="Add init files" />
     <MESSAGE value="Create endpoint for creating vocabulary" />
     <MESSAGE value="Add update vocabulary endpoint" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add update vocabulary endpoint" />
+    <MESSAGE value="Add delete vocabulary endpoint" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add delete vocabulary endpoint" />
   </component>
 </project>
