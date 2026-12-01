@@ -2,6 +2,8 @@
 from supabase import create_client, Client
 import streamlit as st
 
+from backend.dependencies import get_vocabulary_repository
+
 from backend.queries.vocabulary import (
     GetVocabularyListQuery,
     GetVocabularyListHandler,
@@ -35,44 +37,14 @@ router = APIRouter(
 )
 
 
-def get_supabase_client() -> Client:
-    return create_client(
-        st.secrets["supabase"]["url"],
-        st.secrets["supabase"]["key"]
-    )
-
-
-def get_vocabulary_list_handler(
-    supabase: Client = Depends(get_supabase_client)
-) -> GetVocabularyListHandler:
-
-    repository = VocabularyRepository(supabase)
-
-    return GetVocabularyListHandler(repository)
-
-def get_vocabulary_detail_handler(
-    supabase: Client = Depends(get_supabase_client)
-) -> GetVocabularyDetailHandler:
-
-    repository = VocabularyRepository(supabase)
-
-    return GetVocabularyDetailHandler(repository)
-
-def get_create_vocabulary_handler(
-    supabase: Client = Depends(get_supabase_client)
-) -> CreateVocabularyHandler:
-
-    repository = VocabularyRepository(supabase)
-
-    return CreateVocabularyHandler(repository)
-
-
 @router.get("/", response_model=ApiResponse[GetVocabularyListResponse])
 def get_vocabulary_list(
     level: str | None = None,
     search: str | None = None,
-    handler: GetVocabularyListHandler = Depends(get_vocabulary_list_handler)
+    repository: VocabularyRepository = Depends(get_vocabulary_repository)
 ):
+    handler = GetVocabularyListHandler(repository)
+
     query = GetVocabularyListQuery(
         level=level,
         search=search
@@ -95,10 +67,10 @@ def get_vocabulary_list(
 )
 def get_vocabulary_detail(
     word_id: str,
-    handler: GetVocabularyDetailHandler = Depends(
-        get_vocabulary_detail_handler
-    )
+    repository: VocabularyRepository = Depends(get_vocabulary_repository)
 ):
+    handler = GetVocabularyDetailHandler(repository)
+
     query = GetVocabularyDetailQuery(word_id=word_id)
 
     result = handler.handle(query)
@@ -122,10 +94,10 @@ def get_vocabulary_detail(
 )
 def create_vocabulary(
     request: CreateVocabularyRequest,
-    handler: CreateVocabularyHandler = Depends(
-        get_create_vocabulary_handler
-    )
+    repository: VocabularyRepository = Depends(get_vocabulary_repository)
 ):
+    handler = CreateVocabularyHandler(repository)
+
     command = CreateVocabularyCommand(**request.model_dump())
 
     result = handler.handle(command)
