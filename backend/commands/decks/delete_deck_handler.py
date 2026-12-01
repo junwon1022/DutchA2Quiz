@@ -1,4 +1,4 @@
-﻿from backend.commands.deck.delete_deck_command import DeleteDeckCommand
+﻿from backend.commands.decks.delete_deck_command import DeleteDeckCommand
 from backend.repositories.deck_repository import DeckRepository
 
 

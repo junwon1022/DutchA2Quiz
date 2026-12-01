@@ -1,4 +1,4 @@
-﻿from backend.commands.deck.create_deck_command import CreateDeckCommand
+﻿from backend.commands.decks.create_deck_command import CreateDeckCommand
 from backend.repositories.deck_repository import DeckRepository
 
 

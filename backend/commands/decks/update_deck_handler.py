@@ -1,4 +1,4 @@
-﻿from backend.commands.deck.update_deck_command import UpdateDeckCommand
+﻿from backend.commands.decks.update_deck_command import UpdateDeckCommand
 from backend.repositories.deck_repository import DeckRepository
 
 

@@ -8,7 +8,7 @@ from backend.dependencies import (
 
 from backend.repositories.deck_repository import DeckRepository
 
-from backend.commands.deck import (
+from backend.commands.decks import (
     CreateDeckCommand,
     CreateDeckHandler,
     UpdateDeckCommand,
