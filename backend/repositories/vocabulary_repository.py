@@ -22,3 +22,18 @@ class VocabularyRepository:
         response = query.order("word").execute()
 
         return response.data
+
+    def get_vocabulary_detail(self, word_id: str) -> dict | None:
+        response = (
+            self.supabase
+            .table("vocabulary")
+            .select("*")
+            .eq("id", word_id)
+            .limit(1)
+            .execute()
+        )
+
+        if not response.data:
+            return None
+
+        return response.data[0]

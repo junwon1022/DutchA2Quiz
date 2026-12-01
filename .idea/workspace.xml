@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="207a719a-16e7-4121-b9cc-13c6df9e960e" name="Changes" comment="Add the vocabulary list response">
-      <change afterPath="$PROJECT_DIR$/backend/schemas/vocabulary/requests/get_vocabulary_detail_request.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/schemas/vocabulary/requests/get_vocabulary_list_request.py" afterDir="false" />
+    <list default="true" id="207a719a-16e7-4121-b9cc-13c6df9e960e" name="Changes" comment="Add the vocabulary detail request &amp; query">
+      <change afterPath="$PROJECT_DIR$/backend/schemas/vocabulary/responses/get_vocabulary_detail_response.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/schemas/vocabulary/requests/get_vocabulary_request.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/queries/vocabulary/get_vocabulary_detail_query.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/schemas/vocabulary/responses/get_vocabulary_response.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/queries/vocabulary/get_vocabulary_detail_query_handler.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/controllers/vocabulary_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/controllers/vocabulary_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/repositories/vocabulary_repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/repositories/vocabulary_repository.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,61 +44,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2597263252485331" />
-      <entry key="MS500" value="2.282995805741295" />
-      <entry key="S2" value="5.089370160536344" />
-      <entry key="S5" value="7.3343132368829" />
-      <entry key="S10" value="8.630461649130915" />
-      <entry key="S30" value="12.949870140109413" />
-      <entry key="S60" value="18.393279900459376" />
-      <entry key="M2" value="24.372650933204216" />
-      <entry key="M5" value="30.636922085502547" />
-      <entry key="M10" value="33.52814445075271" />
-      <entry key="M15" value="34.61398627850122" />
-      <entry key="M30" value="35.77439073408412" />
-      <entry key="H1" value="37.35547444930987" />
-      <entry key="H2" value="50.419899040987566" />
-      <entry key="H4" value="88.30819380853909" />
-      <entry key="D1" value="191.80599657215814" />
-      <entry key="W1" value="224.0153305873798" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000275278949013" />
+      <entry key="S2" value="1.1386487588698182" />
+      <entry key="S5" value="1.860907522886603" />
+      <entry key="S10" value="2.6673987751480994" />
+      <entry key="S30" value="4.159449405869829" />
+      <entry key="S60" value="5.619863496798986" />
+      <entry key="M2" value="8.002859494810615" />
+      <entry key="M5" value="15.568047806944666" />
+      <entry key="M10" value="25.461831503083026" />
+      <entry key="M15" value="31.272828664395036" />
+      <entry key="M30" value="39.185321692710275" />
+      <entry key="H1" value="45.01258284099208" />
+      <entry key="H2" value="59.73639918113545" />
+      <entry key="H4" value="98.07761528611825" />
+      <entry key="D1" value="203.63261532823302" />
+      <entry key="W1" value="236.81932879460996" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS100" value="4.2594062463830906E-130" />
+      <entry key="MS500" value="1.3361949088839634E-26" />
+      <entry key="S2" value="3.3999102529624456E-7" />
+      <entry key="S5" value="0.002585752666834081" />
+      <entry key="S10" value="0.050850296624838705" />
+      <entry key="S30" value="0.3704797687284879" />
+      <entry key="S60" value="0.6086704927368238" />
+      <entry key="M2" value="0.7801733735118265" />
+      <entry key="M5" value="0.9054749701100554" />
+      <entry key="M10" value="0.9515644855237377" />
+      <entry key="M15" value="0.9674432152630106" />
+      <entry key="M30" value="0.9835869129177198" />
+      <entry key="H1" value="0.9917595035681382" />
+      <entry key="H2" value="0.995871228406634" />
+      <entry key="H4" value="0.9979334789486892" />
+      <entry key="D1" value="0.9996552828865678" />
+      <entry key="W1" value="0.9999507474212289" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2035143125680872" />
-      <entry key="MS500" value="2.225649189785332" />
-      <entry key="S2" value="4.9954634124242165" />
-      <entry key="S5" value="7.276652483649348" />
-      <entry key="S10" value="8.596788475393463" />
-      <entry key="S30" value="12.932511972448424" />
-      <entry key="S60" value="18.380061324671903" />
-      <entry key="M2" value="24.363710946390334" />
-      <entry key="M5" value="30.632503670623755" />
-      <entry key="M10" value="33.52576183750499" />
-      <entry key="M15" value="34.61235643089707" />
-      <entry key="M30" value="35.77355428980277" />
-      <entry key="H1" value="37.35504840582663" />
-      <entry key="H2" value="50.419669203621766" />
-      <entry key="H4" value="88.30805539585488" />
-      <entry key="D1" value="191.80596277520343" />
-      <entry key="W1" value="224.0153252806454" />
+      <entry key="MS100" value="2.6716154815936016E-4" />
+      <entry key="MS500" value="0.19293718661429832" />
+      <entry key="S2" value="0.8008459205116712" />
+      <entry key="S5" value="1.709533417794285" />
+      <entry key="S10" value="2.6285857583611643" />
+      <entry key="S30" value="4.47652107747502" />
+      <entry key="S60" value="6.192625915279508" />
+      <entry key="M2" value="8.761528999657022" />
+      <entry key="M5" value="16.46316216947728" />
+      <entry key="M10" value="26.407411935774075" />
+      <entry key="M15" value="32.23599015662809" />
+      <entry key="M30" value="40.166574706424704" />
+      <entry key="H1" value="46.00311375782024" />
+      <entry key="H2" value="60.731625088705144" />
+      <entry key="H4" value="99.07519911642548" />
+      <entry key="D1" value="204.63220093576132" />
+      <entry key="W1" value="237.8192690839115" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -354,7 +353,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796157208599</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="Add the vocabulary detail request &amp; query">
+      <option name="closed" value="true" />
+      <created>1796157780481</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1796157780481</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -385,6 +392,7 @@
     <MESSAGE value="Vocabulary repository" />
     <MESSAGE value="Register on main controller file" />
     <MESSAGE value="Add the vocabulary list response" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add the vocabulary list response" />
+    <MESSAGE value="Add the vocabulary detail request &amp; query" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add the vocabulary detail request &amp; query" />
   </component>
 </project>

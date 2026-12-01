@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends
+﻿from fastapi import APIRouter, Depends, HTTPException
 
 from supabase import create_client, Client
 import streamlit as st
@@ -18,6 +18,16 @@ from backend.schemas.vocabulary.responses.get_vocabulary_list_response import (
     GetVocabularyListResponse
 )
 
+from backend.queries.vocabulary.get_vocabulary_detail_query import (
+    GetVocabularyDetailQuery
+)
+from backend.queries.vocabulary.get_vocabulary_detail_query_handler import (
+    GetVocabularyDetailHandler
+)
+from backend.schemas.vocabulary.responses.get_vocabulary_detail_response import (
+    GetVocabularyDetailResponse
+)
+
 
 router = APIRouter(
     prefix="/api/vocabulary",
@@ -32,7 +42,7 @@ def get_supabase_client() -> Client:
     )
 
 
-def get_vocabulary_handler(
+def get_vocabulary_list_handler(
     supabase: Client = Depends(get_supabase_client)
 ) -> GetVocabularyListHandler:
 
@@ -40,12 +50,20 @@ def get_vocabulary_handler(
 
     return GetVocabularyListHandler(repository)
 
+def get_vocabulary_detail_handler(
+    supabase: Client = Depends(get_supabase_client)
+) -> GetVocabularyDetailHandler:
+
+    repository = VocabularyRepository(supabase)
+
+    return GetVocabularyDetailHandler(repository)
+
 
 @router.get("/", response_model=ApiResponse[GetVocabularyListResponse])
 def get_vocabulary_list(
     level: str | None = None,
     search: str | None = None,
-    handler: GetVocabularyListHandler = Depends(get_vocabulary_handler)
+    handler: GetVocabularyListHandler = Depends(get_vocabulary_list_handler)
 ):
     query = GetVocabularyListQuery(
         level=level,
@@ -61,4 +79,30 @@ def get_vocabulary_list(
             items=result,
             total_count=len(result)
         )
+    )
+
+@router.get(
+    "/{word_id}",
+    response_model=ApiResponse[GetVocabularyDetailResponse]
+)
+def get_vocabulary_detail(
+    word_id: str,
+    handler: GetVocabularyDetailHandler = Depends(
+        get_vocabulary_detail_handler
+    )
+):
+    query = GetVocabularyDetailQuery(word_id=word_id)
+
+    result = handler.handle(query)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Vocabulary not found."
+        )
+
+    return ApiResponse(
+        success=True,
+        message="Vocabulary retrieved successfully.",
+        data=GetVocabularyDetailResponse(**result)
     )
