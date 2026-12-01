@@ -14,6 +14,10 @@ from backend.repositories.vocabulary_repository import (
 )
 from backend.schemas.common import ApiResponse
 
+from backend.schemas.vocabulary.responses.get_vocabulary_list_response import (
+    GetVocabularyListResponse
+)
+
 
 router = APIRouter(
     prefix="/api/vocabulary",
@@ -37,7 +41,7 @@ def get_vocabulary_handler(
     return GetVocabularyListHandler(repository)
 
 
-@router.get("/", response_model=ApiResponse[list[dict]])
+@router.get("/", response_model=ApiResponse[GetVocabularyListResponse])
 def get_vocabulary_list(
     level: str | None = None,
     search: str | None = None,
@@ -53,5 +57,8 @@ def get_vocabulary_list(
     return ApiResponse(
         success=True,
         message="Vocabulary retrieved successfully.",
-        data=result
+        data=GetVocabularyListResponse(
+            items=result,
+            total_count=len(result)
+        )
     )
