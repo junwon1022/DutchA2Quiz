@@ -1,4 +1,4 @@
-﻿from backend.queries.deck.get_deck_detail_query import GetDeckDetailQuery
+﻿from backend.queries.decks.get_deck_detail_query import GetDeckDetailQuery
 from backend.repositories.deck_repository import DeckRepository
 
 

@@ -14,14 +14,21 @@ from backend.commands.decks import (
     UpdateDeckCommand,
     UpdateDeckHandler,
     DeleteDeckCommand,
-    DeleteDeckHandler
+    DeleteDeckHandler,
+    AddWordToDeckCommand,
+    AddWordToDeckHandler,
+    RemoveWordFromDeckCommand,
+    RemoveWordFromDeckHandler
+
 )
 
-from backend.queries.deck import (
+from backend.queries.decks import (
     GetDeckListQuery,
     GetDeckListHandler,
     GetDeckDetailQuery,
-    GetDeckDetailHandler
+    GetDeckDetailHandler,
+    GetDeckWordsQuery,
+    GetDeckWordsHandler
 )
 
 from backend.schemas.common import ApiResponse
@@ -30,7 +37,9 @@ from backend.schemas.decks import (
     CreateDeckRequest,
     UpdateDeckRequest,
     DeckResponse,
-    GetDeckListResponse
+    GetDeckListResponse,
+    AddWordToDeckRequest,
+    DeckWordsResponse
 )
 
 
@@ -176,5 +185,101 @@ def delete_deck(
     return ApiResponse(
         success=True,
         message="Deck deleted successfully.",
+        data=None
+    )
+
+@router.get(
+    "/{deck_id}/words",
+    response_model=ApiResponse[DeckWordsResponse]
+)
+def get_deck_words(
+    deck_id: str,
+    repository: DeckRepository = Depends(get_deck_repository)
+):
+    handler = GetDeckWordsHandler(repository)
+
+    query = GetDeckWordsQuery(
+        deck_id=deck_id
+    )
+
+    result = handler.handle(query)
+
+    return ApiResponse(
+        success=True,
+        message="Deck words retrieved successfully.",
+        data=DeckWordsResponse(
+            items=result,
+            total_count=len(result)
+        )
+    )
+
+
+@router.post(
+    "/{deck_id}/words",
+    response_model=ApiResponse[dict],
+    status_code=201
+)
+def add_word_to_deck(
+    deck_id: str,
+    request: AddWordToDeckRequest,
+    repository: DeckRepository = Depends(get_deck_repository)
+):
+    handler = AddWordToDeckHandler(repository)
+
+    command = AddWordToDeckCommand(
+        deck_id=deck_id,
+        word_id=request.word_id
+    )
+
+    try:
+        result = handler.handle(command)
+    except Exception as exc:
+        error_message = str(exc).lower()
+
+        if (
+            "duplicate key" in error_message
+            or "unique constraint" in error_message
+        ):
+            raise HTTPException(
+                status_code=409,
+                detail="This word is already in the deck."
+            )
+
+        raise
+
+    return ApiResponse(
+        success=True,
+        message="Word added to deck successfully.",
+        data=result
+    )
+
+
+@router.delete(
+    "/{deck_id}/words/{word_id}",
+    response_model=ApiResponse[None]
+)
+def remove_word_from_deck(
+    deck_id: str,
+    word_id: str,
+    repository: DeckRepository = Depends(get_deck_repository)
+):
+    handler = RemoveWordFromDeckHandler(repository)
+
+    command = RemoveWordFromDeckCommand(
+        deck_id=deck_id,
+        word_id=word_id
+    )
+
+    result = handler.handle(command)
+
+    if not result:
+        raise HTTPException(
+            status_code=404,
+            detail="Word not found in deck."
+        )
+
+    return ApiResponse(
+        success=True,
+        message="Word removed from deck successfully.",
         data=None
     )

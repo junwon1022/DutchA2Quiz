@@ -6,3 +6,9 @@ from .update_deck_handler import UpdateDeckHandler
 
 from .delete_deck_command import DeleteDeckCommand
 from .delete_deck_handler import DeleteDeckHandler
+
+from .add_word_to_deck_command import AddWordToDeckCommand
+from .add_word_to_deck_handler import AddWordToDeckHandler
+
+from .remove_word_from_deck_command import RemoveWordFromDeckCommand
+from .remove_word_from_deck_handler import RemoveWordFromDeckHandler
