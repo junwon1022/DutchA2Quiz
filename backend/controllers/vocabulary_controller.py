@@ -15,7 +15,9 @@ from backend.commands.vocabulary import (
     CreateVocabularyCommand,
     CreateVocabularyHandler,
     UpdateVocabularyCommand,
-    UpdateVocabularyHandler
+    UpdateVocabularyHandler,
+    DeleteVocabularyCommand,
+    DeleteVocabularyHandler
 )
 
 from backend.repositories import VocabularyRepository
@@ -140,4 +142,30 @@ def update_vocabulary(
         success=True,
         message="Vocabulary updated successfully.",
         data=UpdateVocabularyResponse(**result)
+    )
+
+@router.delete(
+    "/{word_id}",
+    response_model=ApiResponse[None]
+)
+def delete_vocabulary(
+    word_id: str,
+    repository: VocabularyRepository = Depends(get_vocabulary_repository)
+):
+    handler = DeleteVocabularyHandler(repository)
+
+    command = DeleteVocabularyCommand(word_id=word_id)
+
+    result = handler.handle(command)
+
+    if not result:
+        raise HTTPException(
+            status_code=404,
+            detail="Vocabulary not found."
+        )
+
+    return ApiResponse(
+        success=True,
+        message="Vocabulary deleted successfully.",
+        data=None
     )

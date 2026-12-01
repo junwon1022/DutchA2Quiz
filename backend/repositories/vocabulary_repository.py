@@ -69,3 +69,14 @@ class VocabularyRepository:
             return None
 
         return response.data[0]
+
+    def delete_vocabulary(self, word_id: str) -> bool:
+        response = (
+            self.supabase
+            .table("vocabulary")
+            .delete()
+            .eq("id", word_id)
+            .execute()
+        )
+
+        return bool(response.data)
