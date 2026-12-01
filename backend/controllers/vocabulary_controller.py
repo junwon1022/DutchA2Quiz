@@ -13,7 +13,9 @@ from backend.queries.vocabulary import (
 
 from backend.commands.vocabulary import (
     CreateVocabularyCommand,
-    CreateVocabularyHandler
+    CreateVocabularyHandler,
+    UpdateVocabularyCommand,
+    UpdateVocabularyHandler
 )
 
 from backend.repositories import VocabularyRepository
@@ -21,13 +23,15 @@ from backend.repositories import VocabularyRepository
 from backend.schemas.common import ApiResponse
 
 from backend.schemas.vocabulary.requests import (
-    CreateVocabularyRequest
+    CreateVocabularyRequest,
+    UpdateVocabularyRequest
 )
 
 from backend.schemas.vocabulary.responses import (
     GetVocabularyListResponse,
     GetVocabularyDetailResponse,
-    CreateVocabularyResponse
+    CreateVocabularyResponse,
+    UpdateVocabularyResponse
 )
 
 
@@ -106,4 +110,34 @@ def create_vocabulary(
         success=True,
         message="Vocabulary created successfully.",
         data=CreateVocabularyResponse(**result)
+    )
+
+@router.patch(
+    "/{word_id}",
+    response_model=ApiResponse[UpdateVocabularyResponse]
+)
+def update_vocabulary(
+    word_id: str,
+    request: UpdateVocabularyRequest,
+    repository: VocabularyRepository = Depends(get_vocabulary_repository)
+):
+    handler = UpdateVocabularyHandler(repository)
+
+    command = UpdateVocabularyCommand(
+        word_id=word_id,
+        **request.model_dump(exclude_unset=True)
+    )
+
+    result = handler.handle(command)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Vocabulary not found."
+        )
+
+    return ApiResponse(
+        success=True,
+        message="Vocabulary updated successfully.",
+        data=UpdateVocabularyResponse(**result)
     )

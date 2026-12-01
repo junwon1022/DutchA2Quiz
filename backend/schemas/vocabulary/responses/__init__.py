@@ -1,3 +1,4 @@
 ﻿from .get_vocabulary_list_response import GetVocabularyListResponse
 from .get_vocabulary_detail_response import GetVocabularyDetailResponse
 from .create_vocabulary_response import CreateVocabularyResponse
+from .update_vocabulary_response import UpdateVocabularyResponse

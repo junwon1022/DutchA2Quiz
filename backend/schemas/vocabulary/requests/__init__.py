@@ -1,3 +1,4 @@
 ﻿from .create_vocabulary_request import CreateVocabularyRequest
 from .get_vocabulary_detail_request import GetVocabularyDetailRequest
 from .get_vocabulary_list_request import GetVocabularyListRequest
+from .update_vocabulary_request import UpdateVocabularyRequest

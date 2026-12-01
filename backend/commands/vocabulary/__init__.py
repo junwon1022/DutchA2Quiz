@@ -1,2 +1,4 @@
 from .create_vocabulary_command import CreateVocabularyCommand
 from .create_vocabulary_handler import CreateVocabularyHandler
+from .update_vocabulary_command import UpdateVocabularyCommand
+from .update_vocabulary_handler import UpdateVocabularyHandler

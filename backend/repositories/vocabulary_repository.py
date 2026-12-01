@@ -51,3 +51,21 @@ class VocabularyRepository:
         )
 
         return response.data[0]
+
+    def update_vocabulary(
+        self,
+        word_id: str,
+        vocabulary_data: dict
+    ) -> dict | None:
+        response = (
+            self.supabase
+            .table("vocabulary")
+            .update(vocabulary_data)
+            .eq("id", word_id)
+            .execute()
+        )
+
+        if not response.data:
+            return None
+
+        return response.data[0]
