@@ -1,0 +1,4 @@
+﻿from .get_vocabulary_list_query import GetVocabularyListQuery
+from .get_vocabulary_list_query_handler import GetVocabularyListHandler
+from .get_vocabulary_detail_query import GetVocabularyDetailQuery
+from .get_vocabulary_detail_query_handler import GetVocabularyDetailHandler

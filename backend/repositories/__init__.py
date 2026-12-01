@@ -1,0 +1,1 @@
+from .vocabulary_repository import VocabularyRepository
